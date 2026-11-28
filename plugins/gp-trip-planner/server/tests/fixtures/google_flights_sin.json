@@ -1,0 +1,410 @@
+{
+  "_note": "RECORDED from SerpApi google_flights on 2026-11-29 (trimmed: other_flights[:3], airports removed).",
+  "search_metadata": {
+    "id": "6b0b358e15e3539db657cf85",
+    "status": "Success",
+    "json_endpoint": "https://serpapi.com/searches/7l9iujC1l-A5PdK2Bjf8WYwvOTChH9Np_3aFJ2mlM1g/6b0b358e15e3539db657cf85.json",
+    "markdown_endpoint": "https://serpapi.com/searches/7l9iujC1l-A5PdK2Bjf8WYwvOTChH9Np_3aFJ2mlM1g/6b0b358e15e3539db657cf85.md",
+    "created_at": "2026-11-28 20:11:58 UTC",
+    "processed_at": "2026-11-28 20:11:58 UTC",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTEwLTA2agcIARIDQk9NcgcIARIDU0lOGh4SCjIwMjctMTAtMTFqBwgBEgNTSU5yBwgBEgNCT01AAUgBcAGYAQE&tfu=EgIIAQ",
+    "raw_html_file": "https://serpapi.com/searches/7l9iujC1l-A5PdK2Bjf8WYwvOTChH9Np_3aFJ2mlM1g/6b0b358e15e3539db657cf85.html",
+    "prettify_html_file": "https://serpapi.com/searches/7l9iujC1l-A5PdK2Bjf8WYwvOTChH9Np_3aFJ2mlM1g/6b0b358e15e3539db657cf85.prettify",
+    "total_time_taken": 5.49
+  },
+  "search_parameters": {
+    "engine": "google_flights",
+    "hl": "en",
+    "gl": "us",
+    "type": "1",
+    "departure_id": "BOM",
+    "arrival_id": "SIN",
+    "outbound_date": "2027-10-06",
+    "return_date": "2027-10-11",
+    "currency": "USD"
+  },
+  "best_flights": [
+    {
+      "flights": [
+        {
+          "departure_airport": {
+            "name": "Chhatrapati Shivaji Maharaj International Airport Mumbai",
+            "id": "BOM",
+            "time": "2027-10-06 11:45"
+          },
+          "arrival_airport": {
+            "name": "Singapore Changi Airport",
+            "id": "SIN",
+            "time": "2027-10-06 19:50"
+          },
+          "duration": 335,
+          "airplane": "Boeing 787",
+          "airline": "Singapore Airlines",
+          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/SQ.png",
+          "travel_class": "Economy",
+          "flight_number": "SQ 421",
+          "ticket_also_sold_by": [
+            "Air India"
+          ],
+          "legroom": "32 in",
+          "extensions": [
+            "Above average legroom (32 in)",
+            "Free Wi-Fi",
+            "In-seat power & USB outlets",
+            "On-demand video",
+            "Carbon emissions estimate: 204 kg"
+          ]
+        }
+      ],
+      "total_duration": 335,
+      "carbon_emissions": {
+        "this_flight": 204000,
+        "typical_for_this_route": 305000,
+        "difference_percent": -33
+      },
+      "price": 314,
+      "type": "Round trip",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/SQ.png",
+      "departure_token": "WyJDalJJUmpWQlYzWkNYMEpGV1ZGQlJ6SkRYM2RDUnkwdExTMHRMUzB0TFMxdmEyUm1NVUZCUVVGQlIzTk1UbGswVFd0aWR6aEJFZ1ZUVVRReU1Sb0xDTWIwQVJBQ0dnTlZVMFE0SEhERzlBRT0iLFtbIkJPTSIsIjIwMjctMTAtMDYiLCJTSU4iLG51bGwsIlNRIiwiNDIxIl1dXQ=="
+    },
+    {
+      "flights": [
+        {
+          "departure_airport": {
+            "name": "Chhatrapati Shivaji Maharaj International Airport Mumbai",
+            "id": "BOM",
+            "time": "2027-10-06 23:40"
+          },
+          "arrival_airport": {
+            "name": "Singapore Changi Airport",
+            "id": "SIN",
+            "time": "2027-10-07 07:40"
+          },
+          "duration": 330,
+          "airplane": "Airbus A380",
+          "airline": "Singapore Airlines",
+          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/SQ.png",
+          "travel_class": "Economy",
+          "flight_number": "SQ 423",
+          "ticket_also_sold_by": [
+            "Air India"
+          ],
+          "legroom": "32 in",
+          "extensions": [
+            "Above average legroom (32 in)",
+            "Free Wi-Fi",
+            "In-seat power & USB outlets",
+            "On-demand video",
+            "Carbon emissions estimate: 314 kg"
+          ],
+          "overnight": true,
+          "often_delayed_by_over_30_min": true
+        }
+      ],
+      "total_duration": 330,
+      "carbon_emissions": {
+        "this_flight": 314000,
+        "typical_for_this_route": 305000,
+        "difference_percent": 3
+      },
+      "price": 314,
+      "type": "Round trip",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/SQ.png",
+      "departure_token": "WyJDalJJUmpWQlYzWkNYMEpGV1ZGQlJ6SkRYM2RDUnkwdExTMHRMUzB0TFMxdmEyUm1NVUZCUVVGQlIzTk1UbGswVFd0aWR6aEJFZ1ZUVVRReU14b0xDTWIwQVJBQ0dnTlZVMFE0SEhERzlBRT0iLFtbIkJPTSIsIjIwMjctMTAtMDYiLCJTSU4iLG51bGwsIlNRIiwiNDIzIl1dXQ=="
+    },
+    {
+      "flights": [
+        {
+          "departure_airport": {
+            "name": "Chhatrapati Shivaji Maharaj International Airport Mumbai",
+            "id": "BOM",
+            "time": "2027-10-06 20:40"
+          },
+          "arrival_airport": {
+            "name": "Colombo Bandaranaike International Airport",
+            "id": "CMB",
+            "time": "2027-10-06 23:10"
+          },
+          "duration": 150,
+          "airplane": "Airbus A320",
+          "airline": "SriLankan",
+          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/UL.png",
+          "travel_class": "Economy",
+          "flight_number": "UL 144",
+          "legroom": "31 in",
+          "extensions": [
+            "Average legroom (31 in)",
+            "In-seat USB outlet",
+            "On-demand video",
+            "Carbon emissions estimate: 166 kg"
+          ],
+          "often_delayed_by_over_30_min": true
+        },
+        {
+          "departure_airport": {
+            "name": "Colombo Bandaranaike International Airport",
+            "id": "CMB",
+            "time": "2027-10-07 01:50"
+          },
+          "arrival_airport": {
+            "name": "Singapore Changi Airport",
+            "id": "SIN",
+            "time": "2027-10-07 08:30"
+          },
+          "duration": 250,
+          "airplane": "Airbus A320",
+          "airline": "SriLankan",
+          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/UL.png",
+          "travel_class": "Economy",
+          "flight_number": "UL 306",
+          "legroom": "31 in",
+          "extensions": [
+            "Average legroom (31 in)",
+            "In-seat USB outlet",
+            "On-demand video",
+            "Carbon emissions estimate: 275 kg"
+          ],
+          "overnight": true
+        }
+      ],
+      "layovers": [
+        {
+          "duration": 160,
+          "name": "Colombo Bandaranaike International Airport",
+          "id": "CMB"
+        }
+      ],
+      "total_duration": 560,
+      "carbon_emissions": {
+        "this_flight": 443000,
+        "typical_for_this_route": 305000,
+        "difference_percent": 45
+      },
+      "price": 337,
+      "type": "Round trip",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/UL.png",
+      "departure_token": "WyJDalJJUmpWQlYzWkNYMEpGV1ZGQlJ6SkRYM2RDUnkwdExTMHRMUzB0TFMxdmEyUm1NVUZCUVVGQlIzTk1UbGswVFd0aWR6aEJFZ3RWVERFME5IeFZURE13TmhvTENQS0dBaEFDR2dOVlUwUTRISER5aGdJPSIsW1siQk9NIiwiMjAyNy0xMC0wNiIsIkNNQiIsbnVsbCwiVUwiLCIxNDQiXSxbIkNNQiIsIjIwMjctMTAtMDciLCJTSU4iLG51bGwsIlVMIiwiMzA2Il1dXQ=="
+    }
+  ],
+  "other_flights": [
+    {
+      "flights": [
+        {
+          "departure_airport": {
+            "name": "Chhatrapati Shivaji Maharaj International Airport Mumbai",
+            "id": "BOM",
+            "time": "2027-10-06 03:10"
+          },
+          "arrival_airport": {
+            "name": "Colombo Bandaranaike International Airport",
+            "id": "CMB",
+            "time": "2027-10-06 05:40"
+          },
+          "duration": 150,
+          "airplane": "Airbus A330",
+          "airline": "SriLankan",
+          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/UL.png",
+          "travel_class": "Economy",
+          "flight_number": "UL 142",
+          "legroom": "31 in",
+          "extensions": [
+            "Average legroom (31 in)",
+            "In-seat USB outlet",
+            "On-demand video",
+            "Carbon emissions estimate: 144 kg"
+          ],
+          "overnight": true,
+          "often_delayed_by_over_30_min": true
+        },
+        {
+          "departure_airport": {
+            "name": "Colombo Bandaranaike International Airport",
+            "id": "CMB",
+            "time": "2027-10-06 12:15"
+          },
+          "arrival_airport": {
+            "name": "Singapore Changi Airport",
+            "id": "SIN",
+            "time": "2027-10-06 18:55"
+          },
+          "duration": 250,
+          "airplane": "Airbus A330",
+          "airline": "SriLankan",
+          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/UL.png",
+          "travel_class": "Economy",
+          "flight_number": "UL 308",
+          "legroom": "31 in",
+          "extensions": [
+            "Average legroom (31 in)",
+            "In-seat USB outlet",
+            "On-demand video",
+            "Carbon emissions estimate: 230 kg"
+          ]
+        }
+      ],
+      "layovers": [
+        {
+          "duration": 395,
+          "name": "Colombo Bandaranaike International Airport",
+          "id": "CMB"
+        }
+      ],
+      "total_duration": 795,
+      "carbon_emissions": {
+        "this_flight": 375000,
+        "typical_for_this_route": 305000,
+        "difference_percent": 23
+      },
+      "price": 337,
+      "type": "Round trip",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/UL.png",
+      "departure_token": "WyJDalJJUmpWQlYzWkNYMEpGV1ZGQlJ6SkRYM2RDUnkwdExTMHRMUzB0TFMxdmEyUm1NVUZCUVVGQlIzTk1UbGswVFd0aWR6aEJFZ3RWVERFME1ueFZURE13T0JvTENQS0dBaEFDR2dOVlUwUTRISER5aGdJPSIsW1siQk9NIiwiMjAyNy0xMC0wNiIsIkNNQiIsbnVsbCwiVUwiLCIxNDIiXSxbIkNNQiIsIjIwMjctMTAtMDYiLCJTSU4iLG51bGwsIlVMIiwiMzA4Il1dXQ=="
+    },
+    {
+      "flights": [
+        {
+          "departure_airport": {
+            "name": "Chhatrapati Shivaji Maharaj International Airport Mumbai",
+            "id": "BOM",
+            "time": "2027-10-06 23:10"
+          },
+          "arrival_airport": {
+            "name": "Tan Son Nhat International Airport",
+            "id": "SGN",
+            "time": "2027-10-07 06:00"
+          },
+          "duration": 320,
+          "airplane": "Airbus A350",
+          "airline": "Vietnam Airlines",
+          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/VN.png",
+          "travel_class": "Economy",
+          "flight_number": "VN 978",
+          "legroom": "32 in",
+          "extensions": [
+            "Above average legroom (32 in)",
+            "Wi-Fi for a fee",
+            "In-seat power & USB outlets",
+            "On-demand video",
+            "Carbon emissions estimate: 268 kg"
+          ],
+          "overnight": true,
+          "often_delayed_by_over_30_min": true
+        },
+        {
+          "departure_airport": {
+            "name": "Tan Son Nhat International Airport",
+            "id": "SGN",
+            "time": "2027-10-07 09:10"
+          },
+          "arrival_airport": {
+            "name": "Singapore Changi Airport",
+            "id": "SIN",
+            "time": "2027-10-07 12:10"
+          },
+          "duration": 120,
+          "airplane": "Airbus A321",
+          "airline": "Vietnam Airlines",
+          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/VN.png",
+          "travel_class": "Economy",
+          "flight_number": "VN 651",
+          "legroom": "31 in",
+          "extensions": [
+            "Average legroom (31 in)",
+            "Stream media to your device",
+            "Carbon emissions estimate: 123 kg"
+          ]
+        }
+      ],
+      "layovers": [
+        {
+          "duration": 190,
+          "name": "Tan Son Nhat International Airport",
+          "id": "SGN"
+        }
+      ],
+      "total_duration": 630,
+      "carbon_emissions": {
+        "this_flight": 392000,
+        "typical_for_this_route": 305000,
+        "difference_percent": 29
+      },
+      "price": 375,
+      "type": "Round trip",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/VN.png",
+      "departure_token": "WyJDalJJUmpWQlYzWkNYMEpGV1ZGQlJ6SkRYM2RDUnkwdExTMHRMUzB0TFMxdmEyUm1NVUZCUVVGQlIzTk1UbGswVFd0aWR6aEJFZ3RXVGprM09IeFdUalkxTVJvTENPaWtBaEFDR2dOVlUwUTRISERvcEFJPSIsW1siQk9NIiwiMjAyNy0xMC0wNiIsIlNHTiIsbnVsbCwiVk4iLCI5NzgiXSxbIlNHTiIsIjIwMjctMTAtMDciLCJTSU4iLG51bGwsIlZOIiwiNjUxIl1dXQ=="
+    },
+    {
+      "flights": [
+        {
+          "departure_airport": {
+            "name": "Chhatrapati Shivaji Maharaj International Airport Mumbai",
+            "id": "BOM",
+            "time": "2027-10-06 18:00"
+          },
+          "arrival_airport": {
+            "name": "Indira Gandhi International Airport",
+            "id": "DEL",
+            "time": "2027-10-06 20:15"
+          },
+          "duration": 135,
+          "airplane": "Airbus A320neo",
+          "airline": "Air India",
+          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AI.png",
+          "travel_class": "Economy",
+          "flight_number": "AI 2440",
+          "legroom": "28 in",
+          "extensions": [
+            "Below average legroom (28 in)",
+            "In-seat USB outlet",
+            "Stream media to your device",
+            "Carbon emissions estimate: 106 kg"
+          ]
+        },
+        {
+          "departure_airport": {
+            "name": "Indira Gandhi International Airport",
+            "id": "DEL",
+            "time": "2027-10-06 21:50"
+          },
+          "arrival_airport": {
+            "name": "Singapore Changi Airport",
+            "id": "SIN",
+            "time": "2027-10-07 06:05"
+          },
+          "duration": 345,
+          "airplane": "Airbus A380",
+          "airline": "Singapore Airlines",
+          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/SQ.png",
+          "travel_class": "Economy",
+          "flight_number": "SQ 403",
+          "legroom": "32 in",
+          "extensions": [
+            "Above average legroom (32 in)",
+            "Free Wi-Fi",
+            "In-seat power & USB outlets",
+            "On-demand video",
+            "Carbon emissions estimate: 340 kg"
+          ],
+          "overnight": true
+        }
+      ],
+      "layovers": [
+        {
+          "duration": 95,
+          "name": "Indira Gandhi International Airport",
+          "id": "DEL"
+        }
+      ],
+      "total_duration": 575,
+      "carbon_emissions": {
+        "this_flight": 447000,
+        "typical_for_this_route": 305000,
+        "difference_percent": 47
+      },
+      "price": 396,
+      "type": "Round trip",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/multi.png",
+      "departure_token": "WyJDalJJUmpWQlYzWkNYMEpGV1ZGQlJ6SkRYM2RDUnkwdExTMHRMUzB0TFMxdmEyUm1NVUZCUVVGQlIzTk1UbGswVFd0aWR6aEJFZ3hCU1RJME5EQjhVMUUwTURNYUN3am50QUlRQWhvRFZWTkVPQnh3NTdRQyIsW1siQk9NIiwiMjAyNy0xMC0wNiIsIkRFTCIsbnVsbCwiQUkiLCIyNDQwIl0sWyJERUwiLCIyMDI3LTEwLTA2IiwiU0lOIixudWxsLCJTUSIsIjQwMyJdXV0="
+    }
+  ]
+}
