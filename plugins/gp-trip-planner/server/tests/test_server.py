@@ -9,7 +9,7 @@ from gp_trip.server import mcp
 
 def test_expected_tools_registered():
     tools = anyio.run(mcp.list_tools)
-    assert {t.name for t in tools} == {"get_fx_rate", "search_flights", "search_hotels"}
+    assert {t.name for t in tools} == {"get_fx_rate", "search_flights", "search_hotels", "plan_budget"}
 
 
 def test_missing_key_message_reaches_model(monkeypatch):
@@ -78,3 +78,57 @@ def test_stdio_end_to_end(tmp_path):
     assert "search_hotels" in names
     assert not same.is_error and same.structured_content["rate"] == 1.0
     assert no_key.is_error and "/config" in no_key.content[0].text
+
+
+# ---------- plan_budget over MCP ----------
+
+def _usd(amount):
+    return {"amount": amount, "currency": "USD"}
+
+
+BUDGET_ARGS = {
+    "total_budget": _usd(3000),
+    "days": 5,
+    "nights": 4,
+    "flight_cost": _usd(400),
+    "ticket_cost": _usd(500),
+    "tiers": [
+        {"name": "Trackside", "nightly_rate": _usd(600)},
+        {"name": "Hub", "nightly_rate": _usd(250)},
+        {"name": "Value", "nightly_rate": _usd(80)},
+    ],
+    "avg_daily_spend": _usd(200),
+}
+
+
+def test_plan_budget_over_mcp_returns_structured_plan():
+    result = anyio.run(mcp.call_tool, "plan_budget", BUDGET_ARGS)
+    plan = result.structured_content
+    assert plan["chosen_tier"] == "Hub"
+    assert plan["daily_allowance"] == 220.0
+    assert plan["classification"] == "BUDGET"
+    assert plan["allocation"]["food"] == 66.0
+
+
+def test_plan_budget_schema_constraints():
+    props = _tools()["plan_budget"].input_schema["properties"]
+    assert props["days"]["minimum"] == 1
+    assert props["nights"]["minimum"] == 0
+    assert props["tiers"]["minItems"] == 1
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [{"days": 0}, {"tiers": []}, {"flight_cost": {"amount": -1, "currency": "USD"}}],
+)
+def test_plan_budget_schema_level_rejection(bad):
+    with pytest.raises(ToolError) as exc:
+        anyio.run(mcp.call_tool, "plan_budget", {**BUDGET_ARGS, **bad})
+    assert not isinstance(exc.value, UnexpectedToolError)
+
+
+def test_plan_budget_currency_mismatch_message_reaches_model():
+    args = {**BUDGET_ARGS, "flight_cost": {"amount": 400, "currency": "EUR"}}
+    with pytest.raises(ToolError, match="get_fx_rate") as exc:
+        anyio.run(mcp.call_tool, "plan_budget", args)
+    assert not isinstance(exc.value, UnexpectedToolError)

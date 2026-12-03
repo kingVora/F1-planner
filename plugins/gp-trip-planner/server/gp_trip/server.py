@@ -9,6 +9,8 @@ from mcp.server.mcpserver import MCPServer
 from pydantic import Field
 
 from gp_trip import fx, travel
+from gp_trip.budget import plan_budget as run_budget_engine
+from gp_trip.budget_models import BudgetInput, BudgetPlan, HotelTier, Money
 
 # stdout carries the MCP protocol; logs must go to stderr.
 logging.basicConfig(stream=sys.stderr, level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -58,6 +60,45 @@ def search_hotels(
     return travel.search_hotels(
         query, check_in, check_out, currency, sort_by, adults, hotel_class, circuit_lat, circuit_lon
     )
+
+
+@mcp.tool()
+def plan_budget(
+    total_budget: Annotated[Money, Field(description="Whole-trip budget: flights, hotel, tickets and daily spending")],
+    days: Annotated[int, Field(ge=1, description="Trip length in days")],
+    nights: Annotated[int, Field(ge=0, description="Hotel nights; at most `days`")],
+    flight_cost: Annotated[Money, Field(description="Round-trip flight price, from search_flights")],
+    ticket_cost: Annotated[Money, Field(description="Race ticket price. Never lower it to make the budget fit.")],
+    tiers: Annotated[
+        list[HotelTier],
+        Field(
+            min_length=1,
+            description=(
+                "Hotel tiers ordered most to least expensive (e.g. Trackside, Hub, Value), "
+                "nightly rates from search_hotels"
+            ),
+        ),
+    ],
+    avg_daily_spend: Annotated[
+        Money | None,
+        Field(description="Average daily tourist spend at the destination, from a cited source. Optional."),
+    ] = None,
+) -> BudgetPlan:
+    """Deterministic budget plan: picks the best hotel tier that keeps fixed costs within 70% of
+    the budget, then gives the daily allowance, a CRITICAL/BUDGET/COMFORTABLE/LUXURY
+    classification, a per-day spending split and warnings. Works without any API key.
+    Every amount must already be in total_budget's currency (convert with get_fx_rate first).
+    Never do this arithmetic yourself; use this tool and report its numbers and warnings."""
+    budget_input = BudgetInput(
+        total_budget=total_budget,
+        days=days,
+        nights=nights,
+        flight_cost=flight_cost,
+        ticket_cost=ticket_cost,
+        tiers=tiers,
+        avg_daily_spend=avg_daily_spend,
+    )
+    return run_budget_engine(budget_input)
 
 
 def main() -> None:
