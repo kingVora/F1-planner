@@ -1,0 +1,830 @@
+{
+    "63": {
+        "circuit_short_name": "Sakhir",
+        "grand_prix_name": "Bahrain Grand Prix",
+        "aliases": ["Bahrain International Circuit"],
+        "location": "Bahrain",
+        "country_name": "Bahrain",
+        "country_code": "BRN",
+        "circuit_type": "Permanent",
+        "timezone": "Asia/Bahrain",
+        "lat": 26.0325,
+        "lon": 50.5106,
+        "airports": [
+            { "iata": "BAH", "name": "Bahrain International", "notes": "29 km straight-line; taxi, or the race-weekend shuttle" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Zallaq", "notes": "Beach resorts closest to the circuit; taxi" }
+            ],
+            "hub": [
+                { "area": "Manama", "notes": "About 30 km; race-weekend shuttle from downtown, or taxi about 25 minutes" },
+                { "area": "Seef", "notes": "Manama business district; taxi or shuttle from downtown" }
+            ],
+            "value": [
+                { "area": "Juffair", "notes": "Manama district with cheaper hotels; taxi or shuttle from downtown" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Race-weekend shuttle", "details": "Free for ticket holders between downtown Manama, the airport and the circuit; routes change yearly" },
+            { "mode": "Taxi / ride-hail", "details": "Most convenient; return taxis can be scarce right after the race" },
+            { "mode": "Public bus", "details": "No regular bus reaches the circuit; the nearest stop is at Zallaq, about hourly" },
+            { "mode": "Car", "details": "Straightforward motorway drive from Manama" }
+        ],
+        "last_verified": null
+    },
+    "149": {
+        "circuit_short_name": "Jeddah",
+        "grand_prix_name": "Saudi Arabian Grand Prix",
+        "aliases": ["Saudi Grand Prix", "Saudi", "KSA", "Jeddah Corniche Circuit"],
+        "location": "Jeddah",
+        "country_name": "Saudi Arabia",
+        "country_code": "KSA",
+        "circuit_type": "Temporary - Street",
+        "timezone": "Asia/Riyadh",
+        "lat": 21.6319,
+        "lon": 39.1044,
+        "airports": [
+            { "iata": "JED", "name": "King Abdulaziz International", "notes": "8 km straight-line; about 30 minutes by road" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Jeddah Corniche", "notes": "Seafront hotels along the north Corniche, near the circuit" }
+            ],
+            "hub": [
+                { "area": "Al Hamra", "notes": "Central district; taxi or ride-hail" }
+            ],
+            "value": [
+                { "area": "Al Balad", "notes": "Historic district in the south of the city; longer taxi ride" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Taxi / ride-hail", "details": "The usual option; dedicated drop-off areas at the circuit" },
+            { "mode": "Car + shuttle", "details": "General admission parking with a free shuttle to the gates" },
+            { "mode": "Public transport", "details": "None to the circuit" }
+        ],
+        "last_verified": null
+    },
+    "10": {
+        "circuit_short_name": "Melbourne",
+        "grand_prix_name": "Australian Grand Prix",
+        "aliases": ["Albert Park"],
+        "location": "Melbourne",
+        "country_name": "Australia",
+        "country_code": "AUS",
+        "circuit_type": "Temporary - Street",
+        "timezone": "Australia/Melbourne",
+        "lat": -37.8497,
+        "lon": 144.9683,
+        "airports": [
+            { "iata": "MEL", "name": "Melbourne (Tullamarine)", "notes": "23 km straight-line; SkyBus to Southern Cross, then tram" },
+            { "iata": "AVV", "name": "Avalon", "notes": "49 km straight-line; SkyBus to Southern Cross, then tram" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "South Melbourne", "notes": "Walking distance to the park" },
+                { "area": "St Kilda", "notes": "Walk or short tram ride to the southern gates" }
+            ],
+            "hub": [
+                { "area": "Melbourne CBD", "notes": "Free race-day shuttle trams to the gates" },
+                { "area": "Southbank", "notes": "Walk or tram to the park" }
+            ],
+            "value": [
+                { "area": "Carlton", "notes": "Tram into the city, then a free shuttle tram" },
+                { "area": "Footscray", "notes": "Train into the city, then a free shuttle tram" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Shuttle tram", "details": "Free with a Grand Prix ticket on the day of admission; from Southern Cross to gates 1-3, and from Melbourne Central and Flinders Street to gates 5, 8, 9 and 10" },
+            { "mode": "Train", "details": "Free between State Library, Town Hall and Anzac stations with a Grand Prix ticket" },
+            { "mode": "Walk", "details": "About 30 minutes from the city" },
+            { "mode": "Car", "details": "No public parking inside Albert Park" }
+        ],
+        "last_verified": null
+    },
+    "46": {
+        "circuit_short_name": "Suzuka",
+        "grand_prix_name": "Japanese Grand Prix",
+        "aliases": ["Suzuka Circuit"],
+        "location": "Suzuka",
+        "country_name": "Japan",
+        "country_code": "JPN",
+        "circuit_type": "Permanent",
+        "timezone": "Asia/Tokyo",
+        "lat": 34.8417,
+        "lon": 136.5389,
+        "airports": [
+            { "iata": "NGO", "name": "Chubu Centrair (Nagoya)", "notes": "24 km straight-line; Kintetsu train to Shiroko, then shuttle bus" },
+            { "iata": "KIX", "name": "Kansai International (Osaka)", "notes": "127 km straight-line; train to Osaka, then Kintetsu to Shiroko" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Suzuka", "notes": "Few hotels and they sell out early; taxi or shuttle" },
+                { "area": "Shiroko", "notes": "Shuttle bus station for the circuit, about 20 minutes" }
+            ],
+            "hub": [
+                { "area": "Nagoya", "notes": "Kintetsu train to Shiroko, or the JR Suzuka Grand Prix Express, about 60 minutes" }
+            ],
+            "value": [
+                { "area": "Yokkaichi", "notes": "On the Kintetsu line; train to Shiroko, then shuttle" },
+                { "area": "Tsu", "notes": "On the Kintetsu line; train to Shiroko, then shuttle" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Train + shuttle bus", "details": "Kintetsu to Shiroko station, then the circuit shuttle (6 km, about 20 minutes); return queues exceeded two hours in 2025" },
+            { "mode": "JR Suzuka Grand Prix Express", "details": "Direct reserved-seat trains from Nagoya to Suzuka Circuit Ino station, about 60 minutes" },
+            { "mode": "Reserved direct bus", "details": "Pre-booked buses from major stations in Nagoya, Osaka and Kyoto" },
+            { "mode": "Taxi", "details": "From Shiroko station, about 20 minutes" }
+        ],
+        "last_verified": null
+    },
+    "49": {
+        "circuit_short_name": "Shanghai",
+        "grand_prix_name": "Chinese Grand Prix",
+        "aliases": ["China", "Shanghai International Circuit"],
+        "location": "Shanghai",
+        "country_name": "China",
+        "country_code": "CHN",
+        "circuit_type": "Permanent",
+        "timezone": "Asia/Shanghai",
+        "lat": 31.3389,
+        "lon": 121.2197,
+        "airports": [
+            { "iata": "PVG", "name": "Shanghai Pudong", "notes": "60 km straight-line; most international flights; taxi or metro" },
+            { "iata": "SHA", "name": "Shanghai Hongqiao", "notes": "19 km straight-line; metro Line 10 then Line 11, about 70 minutes" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Anting", "notes": "Near the circuit on Metro Line 11" },
+                { "area": "Jiading", "notes": "Jiading district; Metro Line 11 to the circuit" }
+            ],
+            "hub": [
+                { "area": "Jing'an", "notes": "Central Shanghai; Metro Line 11 to Shanghai Circuit station, about an hour" }
+            ],
+            "value": [
+                { "area": "Putuo", "notes": "On Metro Line 11; cheaper than central districts" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Metro", "details": "Line 11 to Shanghai Circuit station, next to the track; use exit 6, about 5 minutes' walk; day passes available" },
+            { "mode": "Taxi / ride-hail", "details": "Designated drop-off points near the circuit" },
+            { "mode": "Car", "details": "Park at malls near Line 11 stations and take the metro" }
+        ],
+        "last_verified": null
+    },
+    "151": {
+        "circuit_short_name": "Miami",
+        "grand_prix_name": "Miami Grand Prix",
+        "aliases": ["USA", "US", "Miami International Autodrome", "Hard Rock Stadium"],
+        "location": "Miami Gardens",
+        "country_name": "United States",
+        "country_code": "USA",
+        "circuit_type": "Temporary - Street",
+        "timezone": "America/New_York",
+        "lat": 25.9581,
+        "lon": -80.2389,
+        "airports": [
+            { "iata": "MIA", "name": "Miami International", "notes": "19 km straight-line; taxi or ride-hail" },
+            { "iata": "FLL", "name": "Fort Lauderdale-Hollywood", "notes": "15 km straight-line; Brightline from Fort Lauderdale to Aventura, then shuttle" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Aventura", "notes": "Brightline station with a free race shuttle" },
+                { "area": "Miami Gardens", "notes": "Closest to Hard Rock Stadium; ride-hail to off-site lots" }
+            ],
+            "hub": [
+                { "area": "Fort Lauderdale", "notes": "Brightline to Aventura, then the free shuttle" },
+                { "area": "Downtown Miami", "notes": "Brightline from MiamiCentral to Aventura, then the free shuttle" }
+            ],
+            "value": [
+                { "area": "Hollywood", "notes": "Between Miami and Fort Lauderdale; ride-hail or drive" },
+                { "area": "North Miami", "notes": "Ride-hail or drive to an off-site lot" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Brightline + shuttle", "details": "Brightline to Aventura; trains marked 'Hard Rock Connect' include a free shuttle to the venue, first come first served" },
+            { "mode": "Ride-hail", "details": "No drop-off at the stadium; use the off-site lots (e.g. Lot 95), which have free shuttles" },
+            { "mode": "Car", "details": "Parking lots with free shuttles; walks of up to 1.8 km from some lots" }
+        ],
+        "last_verified": null
+    },
+    "23": {
+        "circuit_short_name": "Montreal",
+        "grand_prix_name": "Canadian Grand Prix",
+        "aliases": ["Circuit Gilles Villeneuve"],
+        "location": "Montréal",
+        "country_name": "Canada",
+        "country_code": "CAN",
+        "circuit_type": "Permanent",
+        "timezone": "America/Toronto",
+        "lat": 45.5006,
+        "lon": -73.5225,
+        "airports": [
+            { "iata": "YUL", "name": "Montréal-Trudeau", "notes": "18 km straight-line; no direct transit to the circuit; taxi to downtown, then metro" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Old Montreal", "notes": "Race-weekend shuttles from the Vieux-Port to Île Sainte-Hélène" }
+            ],
+            "hub": [
+                { "area": "Downtown Montreal", "notes": "Metro Line 4 (Yellow) to Jean-Drapeau" },
+                { "area": "Plateau Mont-Royal", "notes": "Metro to Berri-UQAM, then Line 4 to Jean-Drapeau" }
+            ],
+            "value": [
+                { "area": "Longueuil", "notes": "South Shore; one stop from Jean-Drapeau on Line 4" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Metro", "details": "Line 4 (Yellow) to Jean-Drapeau, then a 1.5-2 km walk depending on the grandstand" },
+            { "mode": "STM shuttle", "details": "Shuttles from Jean-Drapeau station around the park, e.g. the 777 to the Casino" },
+            { "mode": "River shuttle", "details": "Race-weekend shuttles between the Vieux-Port and Île Sainte-Hélène" },
+            { "mode": "Taxi / ride-hail", "details": "To downtown, then the metro" }
+        ],
+        "last_verified": null
+    },
+    "22": {
+        "circuit_short_name": "Monte Carlo",
+        "grand_prix_name": "Monaco Grand Prix",
+        "aliases": ["Circuit de Monaco"],
+        "location": "Monte Carlo",
+        "country_name": "Monaco",
+        "country_code": "MON",
+        "circuit_type": "Temporary - Street",
+        "timezone": "Europe/Monaco",
+        "lat": 43.7347,
+        "lon": 7.4206,
+        "airports": [
+            { "iata": "NCE", "name": "Nice Côte d'Azur", "notes": "19 km straight-line; train from Nice Saint-Augustin (near Terminal 1), 30-40 minutes" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Monaco", "notes": "Walking distance; very expensive and books up early" }
+            ],
+            "hub": [
+                { "area": "Beausoleil", "notes": "French town bordering Monaco; walk to the circuit" },
+                { "area": "Cap-d'Ail", "notes": "French town next to Monaco; short train or walk" }
+            ],
+            "value": [
+                { "area": "Nice", "notes": "Train to Monaco-Monte-Carlo, then a 10-15 minute walk" },
+                { "area": "Menton", "notes": "Train to Monaco-Monte-Carlo, then a 10-15 minute walk" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Train", "details": "SNCF regional trains to Monaco-Monte-Carlo, every 30 minutes, then a 10-15 minute walk; long queues after sessions" },
+            { "mode": "Bus", "details": "Zou! Express route 80 from Nice airport Terminal 2" },
+            { "mode": "Helicopter", "details": "Transfers from Nice airport, about 6 minutes" },
+            { "mode": "Car", "details": "Parking in Monaco is very limited" }
+        ],
+        "last_verified": null
+    },
+    "147": {
+        "circuit_short_name": "Algarve International Circuit",
+        "grand_prix_name": "Portuguese Grand Prix",
+        "aliases": ["Algarve", "Portimão Circuit"],
+        "location": "Portimão",
+        "country_name": "Portugal",
+        "country_code": "POR",
+        "circuit_type": "Permanent",
+        "timezone": "Europe/Lisbon",
+        "lat": 37.2319,
+        "lon": -8.6319,
+        "airports": [
+            { "iata": "FAO", "name": "Faro", "notes": "63 km straight-line; about 53 minutes by car via the A22 (exit 3)" },
+            { "iata": "LIS", "name": "Lisbon", "notes": "178 km straight-line; long drive" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Portimão", "notes": "Closest town; taxi or race-weekend shuttle" }
+            ],
+            "hub": [
+                { "area": "Lagos", "notes": "Taxi or race-weekend shuttle" },
+                { "area": "Praia da Rocha", "notes": "Beach resort in Portimão; taxi" }
+            ],
+            "value": [
+                { "area": "Lagoa", "notes": "Inland town; car needed" },
+                { "area": "Silves", "notes": "Inland town; car needed" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Car", "details": "Best option; no public transport serves the circuit" },
+            { "mode": "Race-weekend shuttle", "details": "Expected from Portimão and Lagos with park & ride; not confirmed for 2027" },
+            { "mode": "Taxi", "details": "About EUR 50 from Portimão or Lagos on race weekend, about double from Faro airport" }
+        ],
+        "last_verified": null
+    },
+    "2": {
+        "circuit_short_name": "Silverstone",
+        "grand_prix_name": "British Grand Prix",
+        "aliases": ["UK", "Britain", "Great Britain", "England", "Silverstone Circuit"],
+        "location": "Silverstone",
+        "country_name": "United Kingdom",
+        "country_code": "GBR",
+        "circuit_type": "Permanent",
+        "timezone": "Europe/London",
+        "lat": 52.0733,
+        "lon": -1.0147,
+        "airports": [
+            { "iata": "LHR", "name": "London Heathrow", "notes": "108 km; most international flights" },
+            { "iata": "BHX", "name": "Birmingham", "notes": "88 km; about 60 minutes by road via the M1 and A43" },
+            { "iata": "LTN", "name": "London Luton", "notes": "68 km; closest commercial airport, mostly European flights" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Silverstone", "notes": "Walking or cycling distance; very few hotels" },
+                { "area": "Towcester", "notes": "Official transfer bus, about 15 minutes" }
+            ],
+            "hub": [
+                { "area": "Milton Keynes", "notes": "Rail hub; official shuttle bus, about 45-50 minutes" },
+                { "area": "Northampton", "notes": "Rail station; official shuttle bus, about 40 minutes" }
+            ],
+            "value": [
+                { "area": "Banbury", "notes": "Rail station; official shuttle bus, about 45-50 minutes" },
+                { "area": "Coventry", "notes": "Rail station; official shuttle bus, about 80 minutes" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Train + official shuttle bus", "details": "Race-weekend buses from Milton Keynes, Northampton, Banbury, Oxford Parkway and Coventry stations; book in advance" },
+            { "mode": "Bus transfer", "details": "From Towcester, Buckingham, Brackley and other nearby towns; drops 2 minutes from the Abbey and Brooklands entrances" },
+            { "mode": "Park & Ride", "details": "Sites at Sixfields, Hinton and Bicester, off the motorways; vehicle pass plus bus ticket" },
+            { "mode": "Coach", "details": "National Express and Megabus from major UK cities to a stop near the Luffield entrance" },
+            { "mode": "Car", "details": "Very limited parking, mostly grass car parks up to a 30-minute walk from the gates; allow at least an extra hour" },
+            { "mode": "Taxi", "details": "No drop-off at the circuit; taxis wait at the train stations, so book the return trip in advance" }
+        ],
+        "last_verified": null
+    },
+    "19": {
+        "circuit_short_name": "Spielberg",
+        "grand_prix_name": "Austrian Grand Prix",
+        "aliases": ["Red Bull Ring"],
+        "location": "Spielberg",
+        "country_name": "Austria",
+        "country_code": "AUT",
+        "circuit_type": "Permanent",
+        "timezone": "Europe/Vienna",
+        "lat": 47.2197,
+        "lon": 14.7647,
+        "airports": [
+            { "iata": "GRZ", "name": "Graz", "notes": "57 km straight-line; about 1 hour by motorway" },
+            { "iata": "VIE", "name": "Vienna", "notes": "168 km straight-line; train to Knittelfeld, about 3 hours" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Spielberg", "notes": "Next to the circuit; very few hotels" },
+                { "area": "Zeltweg", "notes": "Shuttle from the Zeltweg sports centre" }
+            ],
+            "hub": [
+                { "area": "Knittelfeld", "notes": "Rail station with free race shuttles" },
+                { "area": "Judenburg", "notes": "Shuttle from the bus station; quieter than Knittelfeld" }
+            ],
+            "value": [
+                { "area": "Graz", "notes": "About 1 hour by car, or train to Knittelfeld, then shuttle" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Train + shuttle", "details": "ÖBB trains to Knittelfeld, then free shuttle buses every 20 minutes during the day" },
+            { "mode": "Regional shuttle", "details": "Shuttles from Judenburg bus station and the Zeltweg sports centre, plus inter-regional buses from Vienna" },
+            { "mode": "Car", "details": "Just off the S36; roadworks recommended against driving from Vienna in 2026" }
+        ],
+        "last_verified": null
+    },
+    "7": {
+        "circuit_short_name": "Spa-Francorchamps",
+        "grand_prix_name": "Belgian Grand Prix",
+        "aliases": ["Spa", "Circuit de Spa-Francorchamps"],
+        "location": "Spa-Francorchamps",
+        "country_name": "Belgium",
+        "country_code": "BEL",
+        "circuit_type": "Temporary - Road",
+        "timezone": "Europe/Brussels",
+        "lat": 50.4372,
+        "lon": 5.9714,
+        "airports": [
+            { "iata": "BRU", "name": "Brussels", "notes": "117 km straight-line; train to Verviers-Central, then shuttle" },
+            { "iata": "LGG", "name": "Liège", "notes": "43 km straight-line; closest airport" },
+            { "iata": "CGN", "name": "Cologne Bonn", "notes": "95 km straight-line; across the German border; car" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Spa", "notes": "Small town near the circuit; books up early" },
+                { "area": "Stavelot", "notes": "Village next to the circuit" },
+                { "area": "Malmedy", "notes": "Town near the circuit" }
+            ],
+            "hub": [
+                { "area": "Verviers", "notes": "Rail station with race shuttle buses" },
+                { "area": "Liège", "notes": "Train to Verviers-Central, or the City Shuttle coach" }
+            ],
+            "value": [
+                { "area": "Aachen", "notes": "German city about 50 km away; car" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Train + shuttle", "details": "SNCB event ticket using the code on your race ticket, to Verviers-Central, then a paid shuttle bus; buy in advance" },
+            { "mode": "City Shuttle coach", "details": "Direct coaches from regional cities such as Liège; often sell out" },
+            { "mode": "Park & Ride", "details": "Parking with a shuttle bus to the circuit" },
+            { "mode": "Car", "details": "Narrow rural roads and heavy traffic" }
+        ],
+        "last_verified": null
+    },
+    "4": {
+        "circuit_short_name": "Hungaroring",
+        "grand_prix_name": "Hungarian Grand Prix",
+        "aliases": [],
+        "location": "Budapest",
+        "country_name": "Hungary",
+        "country_code": "HUN",
+        "circuit_type": "Permanent",
+        "timezone": "Europe/Budapest",
+        "lat": 47.5822,
+        "lon": 19.2511,
+        "airports": [
+            { "iata": "BUD", "name": "Budapest Liszt Ferenc", "notes": "17 km straight-line; about 30-35 minutes by road via the M0 and M3" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Mogyoród", "notes": "Village beside the circuit" },
+                { "area": "Gödöllő", "notes": "Town near the circuit; return shuttles run here" }
+            ],
+            "hub": [
+                { "area": "Budapest city centre", "notes": "H8 suburban railway from Örs vezér tere, then free shuttle" }
+            ],
+            "value": [
+                { "area": "Józsefváros", "notes": "Central Budapest district with cheaper hotels; metro to Örs vezér tere" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Suburban rail + shuttle", "details": "H8 HÉV from Örs vezér tere to Kerepes, then a free shuttle bus to Gate 3" },
+            { "mode": "Walk", "details": "About 25-30 minutes from Szilasliget or Mogyoród HÉV stations" },
+            { "mode": "Return", "details": "Shuttle buses to Gödöllő, then train or HÉV back to Budapest" },
+            { "mode": "Car", "details": "M3 motorway, exit Mogyoród/Hungaroring" }
+        ],
+        "last_verified": null
+    },
+    "39": {
+        "circuit_short_name": "Monza",
+        "grand_prix_name": "Italian Grand Prix",
+        "aliases": ["Autodromo Nazionale Monza"],
+        "location": "Monza",
+        "country_name": "Italy",
+        "country_code": "ITA",
+        "circuit_type": "Permanent",
+        "timezone": "Europe/Rome",
+        "lat": 45.6206,
+        "lon": 9.2894,
+        "airports": [
+            { "iata": "LIN", "name": "Milan Linate", "notes": "20 km straight-line" },
+            { "iata": "MXP", "name": "Milan Malpensa", "notes": "44 km straight-line; most long-haul flights; Malpensa Express to Milan" },
+            { "iata": "BGY", "name": "Milan Bergamo", "notes": "33 km straight-line; budget flights; regular trains to Monza" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Monza", "notes": "Walk through the park or shuttle from the station" },
+                { "area": "Biassono", "notes": "Biassono-Lesmo station, a race-weekend rail stop" }
+            ],
+            "hub": [
+                { "area": "Milan", "notes": "Regular trains to Monza station, then shuttle" },
+                { "area": "Sesto San Giovanni", "notes": "Metro stop where bus Z221 to the circuit starts" }
+            ],
+            "value": [
+                { "area": "Bergamo", "notes": "Regular trains to Monza, then shuttle" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Train + shuttle", "details": "Trains from central Milan to Monza station, then the shuttle bus from Piazza Castello; combined train and shuttle tickets available" },
+            { "mode": "Bus", "details": "Lines 204 and Z221 from Monza station to the circuit gates; Z221 is quieter from Sesto 1° Maggio" },
+            { "mode": "Car", "details": "No private cars inside the park on race weekend" }
+        ],
+        "last_verified": null
+    },
+    "153": {
+        "circuit_short_name": "Madring",
+        "grand_prix_name": "Spanish Grand Prix",
+        "aliases": ["Madrid Grand Prix", "IFEMA"],
+        "location": "Madrid",
+        "country_name": "Spain",
+        "country_code": "ESP",
+        "circuit_type": "Temporary - Street",
+        "timezone": "Europe/Madrid",
+        "lat": 40.4653,
+        "lon": -3.6153,
+        "airports": [
+            { "iata": "MAD", "name": "Madrid-Barajas", "notes": "5 km straight-line; Metro Line 8, about 10 minutes" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Campo de las Naciones", "notes": "Business district around IFEMA, next to the circuit" }
+            ],
+            "hub": [
+                { "area": "Madrid city centre", "notes": "Metro to Nuevos Ministerios, then Line 8 to Feria de Madrid" }
+            ],
+            "value": [
+                { "area": "Barajas", "notes": "District near the airport; Metro Line 8 or a short taxi" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Metro", "details": "Line 8 to Feria de Madrid, opposite the IFEMA south entrance" },
+            { "mode": "Shuttle", "details": "Used when IFEMA pedestrian entrances are closed for the race" },
+            { "mode": "Car", "details": "Limited access via Vía de Dublín during the race period" }
+        ],
+        "last_verified": null
+    },
+    "144": {
+        "circuit_short_name": "Baku",
+        "grand_prix_name": "Azerbaijan Grand Prix",
+        "aliases": ["Baku City Circuit"],
+        "location": "Baku",
+        "country_name": "Azerbaijan",
+        "country_code": "AZE",
+        "circuit_type": "Temporary - Street",
+        "timezone": "Asia/Baku",
+        "lat": 40.3725,
+        "lon": 49.8533,
+        "airports": [
+            { "iata": "GYD", "name": "Heydar Aliyev International", "notes": "20 km straight-line; airport express bus or taxi" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Old City (Icherisheher)", "notes": "Inside the circuit area; walk" }
+            ],
+            "hub": [
+                { "area": "Baku city centre", "notes": "Metro to Sahil, Icherisheher or 28 May" }
+            ],
+            "value": [
+                { "area": "Narimanov", "notes": "Metro to the circuit stations" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Metro", "details": "Icherisheher, Sahil and 28 May stations are next to the track; cheap fares" },
+            { "mode": "Taxi", "details": "Recommended between hotels, the fan zone and the Old City" },
+            { "mode": "Car", "details": "No official parking; the circuit uses public roads" }
+        ],
+        "last_verified": null
+    },
+    "59": {
+        "circuit_short_name": "Istanbul",
+        "grand_prix_name": "Turkish Grand Prix",
+        "aliases": ["Türkiye", "Turkiye", "Istanbul Park"],
+        "location": "Istanbul",
+        "country_name": "Turkey",
+        "country_code": "TUR",
+        "circuit_type": "Permanent",
+        "timezone": "Europe/Istanbul",
+        "lat": 40.9517,
+        "lon": 29.405,
+        "airports": [
+            { "iata": "SAW", "name": "Istanbul Sabiha Gökçen", "notes": "10 km straight-line; taxi or private transfer" },
+            { "iata": "IST", "name": "Istanbul Airport", "notes": "67 km straight-line; European side, most international flights; long taxi ride" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Tuzla", "notes": "District around the circuit; taxi" }
+            ],
+            "hub": [
+                { "area": "Pendik", "notes": "Asian side, near Sabiha Gökçen; taxi" }
+            ],
+            "value": [
+                { "area": "Kadıköy", "notes": "Asian side; long public transport trip or taxi" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Taxi / private transfer", "details": "The practical option; no confirmed race-weekend shuttle yet for 2027" },
+            { "mode": "Public transport", "details": "Slow from the city; up to 2 hours with transfers" }
+        ],
+        "last_verified": null
+    },
+    "61": {
+        "circuit_short_name": "Singapore",
+        "grand_prix_name": "Singapore Grand Prix",
+        "aliases": ["Marina Bay Street Circuit"],
+        "location": "Marina Bay",
+        "country_name": "Singapore",
+        "country_code": "SGP",
+        "circuit_type": "Temporary - Street",
+        "timezone": "Asia/Singapore",
+        "lat": 1.2914,
+        "lon": 103.864,
+        "airports": [
+            { "iata": "SIN", "name": "Singapore Changi", "notes": "About 20 km; MRT or taxi" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Marina Bay", "notes": "Walking distance to the gates" }
+            ],
+            "hub": [
+                { "area": "City Hall", "notes": "City Hall MRT is a circuit station; walk to the gates" },
+                { "area": "Bugis", "notes": "One or two MRT stops from the circuit" }
+            ],
+            "value": [
+                { "area": "Little India", "notes": "About 15 minutes by MRT" },
+                { "area": "Geylang", "notes": "About 20 minutes by MRT" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "MRT", "details": "Promenade, Esplanade or City Hall stations, all a short walk to the gates" },
+            { "mode": "Taxi / ride-hail", "details": "Roads around the circuit close on race days; expect drop-offs some distance from the gates" }
+        ],
+        "last_verified": null
+    },
+    "9": {
+        "circuit_short_name": "Austin",
+        "grand_prix_name": "United States Grand Prix",
+        "aliases": ["USA", "US", "Circuit of the Americas", "COTA", "Texas"],
+        "location": "Austin",
+        "country_name": "United States",
+        "country_code": "USA",
+        "circuit_type": "Permanent",
+        "timezone": "America/Chicago",
+        "lat": 30.1328,
+        "lon": -97.6411,
+        "airports": [
+            { "iata": "AUS", "name": "Austin-Bergstrom", "notes": "7 km straight-line; between downtown and the circuit" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Austin airport area", "notes": "Hotels around the airport, closest to the circuit" }
+            ],
+            "hub": [
+                { "area": "Downtown Austin", "notes": "Official paid shuttle from downtown (pickup point changes by year)" }
+            ],
+            "value": [
+                { "area": "Round Rock", "notes": "Northern suburb; drive or ride-hail" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Official shuttle", "details": "Paid round-trip shuttle from downtown Austin; pickup has moved between years" },
+            { "mode": "Taxi / ride-hail", "details": "Dedicated drop-off zone at the circuit" },
+            { "mode": "Car", "details": "A parking pass is required to use the circuit access road" }
+        ],
+        "last_verified": null
+    },
+    "65": {
+        "circuit_short_name": "Mexico City",
+        "grand_prix_name": "Mexican Grand Prix",
+        "aliases": ["Mexico City Grand Prix", "Autódromo Hermanos Rodríguez"],
+        "location": "Mexico City",
+        "country_name": "Mexico",
+        "country_code": "MEX",
+        "circuit_type": "Permanent",
+        "timezone": "America/Mexico_City",
+        "lat": 19.4061,
+        "lon": -99.0925,
+        "airports": [
+            { "iata": "MEX", "name": "Mexico City International", "notes": "4 km straight-line; short taxi ride" },
+            { "iata": "NLU", "name": "Felipe Ángeles International", "notes": "38 km straight-line" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Mexico City airport area", "notes": "Hotels near the airport, a few km from the circuit" }
+            ],
+            "hub": [
+                { "area": "Roma Norte", "notes": "Taxi, or Metro to Line 9 stations" },
+                { "area": "Condesa", "notes": "Taxi, or Metro to Line 9 stations" }
+            ],
+            "value": [
+                { "area": "Centro Histórico", "notes": "Metro to Line 9 stations" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Metro", "details": "Line 9 to Ciudad Deportiva, Velódromo or Puebla; the best station depends on your gate" },
+            { "mode": "Metrobús / trolleybus", "details": "Metrobús Line 2 and Trolleybus Line 2 stop around the circuit" },
+            { "mode": "Free perimeter bus", "details": "Race-weekend buses around the circuit perimeter" },
+            { "mode": "Car", "details": "No parking at the circuit" }
+        ],
+        "last_verified": null
+    },
+    "14": {
+        "circuit_short_name": "Interlagos",
+        "grand_prix_name": "São Paulo Grand Prix",
+        "aliases": ["Brazilian Grand Prix", "Brazil Grand Prix", "Autódromo José Carlos Pace"],
+        "location": "São Paulo",
+        "country_name": "Brazil",
+        "country_code": "BRA",
+        "circuit_type": "Permanent",
+        "timezone": "America/Sao_Paulo",
+        "lat": -23.7011,
+        "lon": -46.6972,
+        "airports": [
+            { "iata": "GRU", "name": "São Paulo-Guarulhos", "notes": "38 km straight-line; main international airport" },
+            { "iata": "CGH", "name": "São Paulo-Congonhas", "notes": "9 km straight-line; domestic flights, closest to the circuit" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Interlagos", "notes": "Near the circuit" },
+                { "area": "Santo Amaro", "notes": "Metro Line 5 connects to the CPTM line to the circuit" }
+            ],
+            "hub": [
+                { "area": "Pinheiros", "notes": "GPSP Express train to Autódromo station, about 25 minutes" },
+                { "area": "Vila Olímpia", "notes": "Train on CPTM Line 9 to Autódromo" }
+            ],
+            "value": [
+                { "area": "Liberdade", "notes": "Metro to Pinheiros, then the express train" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "GPSP Express train", "details": "Race-weekend express from Pinheiros to Autódromo station, about 25 minutes" },
+            { "mode": "Train", "details": "CPTM Line 9 to Autódromo, then about 500-600 m on foot" },
+            { "mode": "Bus", "details": "SPTrans circular buses from Autódromo station around the circuit gates" },
+            { "mode": "Taxi / ride-hail", "details": "Convenient, but expect race-day traffic" }
+        ],
+        "last_verified": null
+    },
+    "152": {
+        "circuit_short_name": "Las Vegas",
+        "grand_prix_name": "Las Vegas Grand Prix",
+        "aliases": ["USA", "US", "Las Vegas Strip Circuit", "Vegas"],
+        "location": "Las Vegas",
+        "country_name": "United States",
+        "country_code": "USA",
+        "circuit_type": "Temporary - Street",
+        "timezone": "America/Los_Angeles",
+        "lat": 36.11,
+        "lon": -115.1622,
+        "airports": [
+            { "iata": "LAS", "name": "Harry Reid International", "notes": "3 km straight-line; taxi or ride-hail" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Las Vegas Strip", "notes": "Walking distance to your ticketed zone" }
+            ],
+            "hub": [
+                { "area": "Las Vegas Convention Center area", "notes": "Monorail along the Strip" }
+            ],
+            "value": [
+                { "area": "Downtown Las Vegas", "notes": "Ride-hail to a designated zone" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Walk", "details": "The main way to reach your ticketed zone; the official app gives routes" },
+            { "mode": "Monorail", "details": "Runs nonstop through race week; buy passes in advance" },
+            { "mode": "Ride-hail / taxi", "details": "Designated zones at Virgin Hotels, Howard Hughes Center, Tuscany and Park MGM; surge pricing" },
+            { "mode": "Car", "details": "Not practical: road closures and no event parking" }
+        ],
+        "last_verified": null
+    },
+    "150": {
+        "circuit_short_name": "Lusail",
+        "grand_prix_name": "Qatar Grand Prix",
+        "aliases": ["Lusail International Circuit", "Doha"],
+        "location": "Lusail",
+        "country_name": "Qatar",
+        "country_code": "QAT",
+        "circuit_type": "Permanent",
+        "timezone": "Asia/Qatar",
+        "lat": 25.49,
+        "lon": 51.4542,
+        "airports": [
+            { "iata": "DOH", "name": "Hamad International", "notes": "29 km straight-line; Doha Metro Red Line" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Lusail", "notes": "Near the circuit; taxi" }
+            ],
+            "hub": [
+                { "area": "West Bay", "notes": "Doha Metro Red Line, then race shuttle" }
+            ],
+            "value": [
+                { "area": "Al Sadd", "notes": "Doha district; metro, then race shuttle" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Metro + shuttle", "details": "Doha Metro Red Line, then a free shuttle; the pickup station has changed between years (Lusail QNB, Qatar University)" },
+            { "mode": "Taxi", "details": "Karwa taxis have a dedicated drop-off zone at the circuit" },
+            { "mode": "Ride-hail", "details": "Uber only to the metro station, not the circuit" },
+            { "mode": "Car", "details": "Free parking at the circuit" }
+        ],
+        "last_verified": null
+    },
+    "70": {
+        "circuit_short_name": "Yas Marina Circuit",
+        "grand_prix_name": "Abu Dhabi Grand Prix",
+        "aliases": ["Abu Dhabi", "UAE", "Yas Island"],
+        "location": "Yas Marina",
+        "country_name": "United Arab Emirates",
+        "country_code": "UAE",
+        "circuit_type": "Permanent",
+        "timezone": "Asia/Dubai",
+        "lat": 24.4672,
+        "lon": 54.6031,
+        "airports": [
+            { "iata": "AUH", "name": "Zayed International (Abu Dhabi)", "notes": "6 km straight-line; about 10 minutes by taxi" },
+            { "iata": "DXB", "name": "Dubai International", "notes": "117 km straight-line; about 1-1.5 hours by taxi" }
+        ],
+        "hotel_search_areas": {
+            "trackside": [
+                { "area": "Yas Island", "notes": "Free race shuttles around the island" }
+            ],
+            "hub": [
+                { "area": "Abu Dhabi city", "notes": "Taxi about 25-30 minutes, or bus" }
+            ],
+            "value": [
+                { "area": "Khalifa City", "notes": "Mainland district near Yas Island; taxi" }
+            ]
+        },
+        "transit_options": [
+            { "mode": "Free shuttle", "details": "For ticket holders, linking Yas Island points (main hub Yas Mall) to the circuit, about every 15 minutes" },
+            { "mode": "Taxi / ride-hail", "details": "From the airport, about 10 minutes; from the city, 25-30 minutes" },
+            { "mode": "Bus", "details": "From Abu Dhabi bus station; route numbers vary by year" },
+            { "mode": "Car", "details": "Parking at Yas Mall; spaces not guaranteed" }
+        ],
+        "last_verified": null
+    }
+}

@@ -66,12 +66,13 @@ Port and harden. Every tool returns **structured JSON** (Pydantic models), not p
 | Tool | Input → Output | Notes |
 |---|---|---|
 | `get_race_weekend(year, grand_prix)` | → dates, all session start times (local + UTC), circuit, city, country | Source: OpenF1 (`/meetings`, `/sessions`, free, no key) or FastF1 schedule. **Verify first:** does either one publish *next season's* calendar early enough? If not, fall back to a curated JSON + web-search confirmation. |
-| `get_circuit_info(grand_prix)` | → nearest airports (IATA), circuit lat/lon, typical transit to circuit, known grandstand names | From `circuits.json`, curated by hand. This is our original data asset; no one else has it bundled. |
+| `get_circuit_info(grand_prix)` | → nearest airports (IATA), circuit lat/lon, timezone, hotel search areas per tier, typical transit to circuit | From `circuits.json`, curated by hand. This is our original data asset; no one else has it bundled. Holds only facts that stay true for years; anything per-season (dates, sessions, grandstands, prices) is fetched live. |
 | `search_flights(origin_iata, dest_iata, out_date, ret_date, currency)` | → top options + booking URL | Port from `tools.py`. Keep retry + 6h cache. |
 | `search_hotels(query, check_in, check_out, currency, sort_by)` | → list with nightly/total rate, link, lat/lon | Port. **Add a distance-to-circuit field** using circuit lat/lon (enables a real "commute" ranking). |
 | `get_fx_rate(from, to)` | → rate + timestamp | Port. |
 | `plan_budget(total, currency, days, flight_cost, ticket_cost, tiers[])` | → chosen tier, per-tier trial table, daily allowance, classification, contingency | **New, pure Python, 100% unit-tested.** Encodes the 70% rule and tier trial from tasks.yaml. |
 | `suggest_trip_window(race_dates, days)` | → arrival/departure dates centred on the race weekend | Pure function, tested. |
+| `get_race_weekend_weather(grand_prix, years_back?)` | → air/track temperature range, humidity, rain during last year's race weekend(s) at that circuit | OpenF1 `/weather?meeting_key=…` (free, no key), matched via `circuit_key`. Past weekends only, so it's "what it was like last time", not a forecast. Summarize in Python (min/max/avg, share of samples with rain); never return the raw minute-by-minute rows. Build after `circuits.json`. |
 
 Secrets: SerpApi key is declared in `plugin.json` as `userConfig.serpapi_api_key` with `"sensitive": true`, passed to the server via `.mcp.json` `env: { "SERPAPI_API_KEY": "${user_config.serpapi_api_key}" }`. Tools that need it must fail with a clear message ("set your SerpApi key in /config") instead of crashing. Calendar/circuit/fx/budget tools work **without** any key.
 
@@ -89,7 +90,7 @@ Workflow it must enforce:
 2. `get_race_weekend` → `suggest_trip_window`.
 3. `get_circuit_info` → `search_flights`.
 4. Three `search_hotels` calls (Trackside / Hub / Value), checking the descending-price order. Prefer hotels by distance-to-circuit from the tool, not vibes.
-5. Tickets: web search for official grandstand prices **with source links**; `get_fx_rate` to convert. Mark prices as unverified if no official source is found. (This is the weakest data; be honest in the output.)
+5. Tickets: web search the official ticket page (organiser or F1) for the grandstand list, prices and availability **with source links**; `get_fx_rate` to convert; pass the chosen price to `plan_budget` as `ticket_cost`. Grandstands are not stored in `circuits.json`; they change every season. Mark prices as unverified if no official source is found. (This is the weakest data; be honest in the output.)
 6. `plan_budget`: **never compute the budget in prose**.
 7. Itinerary: built around the session times from step 2; free days get the city.
 8. Write the briefing using `references/briefing-template.md`. Every number traces to a tool result or a cited source; missing data is stated, never filled in.

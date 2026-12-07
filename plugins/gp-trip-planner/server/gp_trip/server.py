@@ -8,7 +8,7 @@ from typing import Annotated
 from mcp.server.mcpserver import MCPServer
 from pydantic import Field
 
-from gp_trip import fx, travel
+from gp_trip import circuits, fx, travel
 from gp_trip.budget import plan_budget as run_budget_engine
 from gp_trip.budget_models import BudgetInput, BudgetPlan, HotelTier, Money
 
@@ -102,6 +102,9 @@ def plan_budget(
 
 
 def main() -> None:
+    # Validate circuits.json now, so a broken file stops the server at startup
+    # instead of failing on the first circuit tool call.
+    circuits.load_circuits()
     mcp.run()
 
 
