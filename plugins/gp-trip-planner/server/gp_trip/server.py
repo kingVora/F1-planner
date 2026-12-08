@@ -8,7 +8,7 @@ from typing import Annotated
 from mcp.server.mcpserver import MCPServer
 from pydantic import Field
 
-from gp_trip import circuits, fx, travel
+from gp_trip import circuits, fx, race_weekend, travel
 from gp_trip.budget import plan_budget as run_budget_engine
 from gp_trip.budget_models import BudgetInput, BudgetPlan, HotelTier, Money
 
@@ -41,6 +41,21 @@ def get_circuit_info(
     ticket prices are not here, look them up live. last_verified is the date a person last
     checked the entry (null if never). Works without any API key."""
     return circuits.find_circuit(grand_prix)
+
+
+@mcp.tool()
+def get_race_weekend(
+    grand_prix: Annotated[str, Field(description="Grand Prix, circuit, city or country, e.g. 'Singapore GP'")],
+    year: Annotated[
+        int | None,
+        Field(ge=2023, description="Season. Omit for the next race that hasn't finished."),
+    ] = None,
+) -> race_weekend.RaceWeekend:
+    """Race weekend dates and every session's start time, in UTC and in the circuit's local
+    time (OpenF1). Use first_day_local and last_day_local to pick flight and hotel dates.
+    Always pass times_note on to the user: the times are provisional and must be confirmed
+    on the official site before booking. No API key needed."""
+    return race_weekend.get_race_weekend(grand_prix, year)
 
 
 @mcp.tool()

@@ -65,7 +65,7 @@ Port and harden. Every tool returns **structured JSON** (Pydantic models), not p
 
 | Tool | Input → Output | Notes |
 |---|---|---|
-| `get_race_weekend(year, grand_prix)` | → dates, all session start times (local + UTC), circuit, city, country | Source: OpenF1 (`/meetings`, `/sessions`, free, no key) or FastF1 schedule. **Verify first:** does either one publish *next season's* calendar early enough? If not, fall back to a curated JSON + web-search confirmation. |
+| `get_race_weekend(grand_prix, year?)` | → weekend dates, all session start times (local + UTC), always-provisional times_note (circuit, city and country come from `get_circuit_info`) | Source: OpenF1 (`/meetings`, `/sessions`, free, no key) or FastF1 schedule. **Verify first:** does either one publish *next season's* calendar early enough? If not, fall back to a curated JSON + web-search confirmation. |
 | `get_circuit_info(grand_prix)` | → nearest airports (IATA), circuit lat/lon, timezone, hotel search areas per tier, typical transit to circuit | From `circuits.json`, curated by hand. This is our original data asset; no one else has it bundled. Holds only facts that stay true for years; anything per-season (dates, sessions, grandstands, prices) is fetched live. |
 | `search_flights(origin_iata, dest_iata, out_date, ret_date, currency)` | → top options + booking URL | Port from `tools.py`. Keep retry + 6h cache. |
 | `search_hotels(query, check_in, check_out, currency, sort_by)` | → list with nightly/total rate, link, lat/lon | Port. **Add a distance-to-circuit field** using circuit lat/lon (enables a real "commute" ranking). |

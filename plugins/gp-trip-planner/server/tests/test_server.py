@@ -9,7 +9,7 @@ from gp_trip.server import mcp
 
 def test_expected_tools_registered():
     tools = anyio.run(mcp.list_tools)
-    assert {t.name for t in tools} == {"get_fx_rate", "get_circuit_info", "search_flights", "search_hotels", "plan_budget"}
+    assert {t.name for t in tools} == {"get_fx_rate", "get_circuit_info", "get_race_weekend", "search_flights", "search_hotels", "plan_budget"}
 
 
 def test_missing_key_message_reaches_model(monkeypatch):
