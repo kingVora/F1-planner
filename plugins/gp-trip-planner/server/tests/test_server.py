@@ -9,7 +9,7 @@ from gp_trip.server import mcp
 
 def test_expected_tools_registered():
     tools = anyio.run(mcp.list_tools)
-    assert {t.name for t in tools} == {"get_fx_rate", "search_flights", "search_hotels", "plan_budget"}
+    assert {t.name for t in tools} == {"get_fx_rate", "get_circuit_info", "search_flights", "search_hotels", "plan_budget"}
 
 
 def test_missing_key_message_reaches_model(monkeypatch):
@@ -131,4 +131,26 @@ def test_plan_budget_currency_mismatch_message_reaches_model():
     args = {**BUDGET_ARGS, "flight_cost": {"amount": 400, "currency": "EUR"}}
     with pytest.raises(ToolError, match="get_fx_rate") as exc:
         anyio.run(mcp.call_tool, "plan_budget", args)
+    assert not isinstance(exc.value, UnexpectedToolError)
+
+
+# ---------- get_circuit_info over MCP ----------
+
+def test_get_circuit_info_returns_circuit():
+    result = anyio.run(mcp.call_tool, "get_circuit_info", {"grand_prix": "Singapore GP"})
+    circuit = result.structured_content
+    assert circuit["circuit_key"] == 61
+    assert circuit["airports"][0]["iata"] == "SIN"
+    assert circuit["hotel_search_areas"]["trackside"]
+
+
+def test_get_circuit_info_unknown_name_message_reaches_model():
+    with pytest.raises(ToolError, match="Known Grands Prix") as exc:
+        anyio.run(mcp.call_tool, "get_circuit_info", {"grand_prix": "Atlantis"})
+    assert not isinstance(exc.value, UnexpectedToolError)
+
+
+def test_get_circuit_info_ambiguous_country_message_reaches_model():
+    with pytest.raises(ToolError, match="more than one race") as exc:
+        anyio.run(mcp.call_tool, "get_circuit_info", {"grand_prix": "USA"})
     assert not isinstance(exc.value, UnexpectedToolError)

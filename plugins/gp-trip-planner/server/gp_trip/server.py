@@ -28,6 +28,22 @@ def get_fx_rate(from_currency: Currency, to_currency: Currency) -> fx.FxRate:
 
 
 @mcp.tool()
+def get_circuit_info(
+    grand_prix: Annotated[
+        str,
+        Field(description="Grand Prix, circuit, city or country, e.g. 'Singapore GP', 'Silverstone', 'Abu Dhabi'"),
+    ],
+) -> circuits.Circuit:
+    """Curated facts about a circuit on the 2027 calendar: coordinates, timezone, airports,
+    hotel search areas per tier (trackside, hub, value) and transit options.
+    Use airports[0].iata for search_flights, lat/lon for search_hotels, and search each
+    hotel area for the matching tier. Holds only stable facts: dates, grandstands and
+    ticket prices are not here, look them up live. last_verified is the date a person last
+    checked the entry (null if never). Works without any API key."""
+    return circuits.find_circuit(grand_prix)
+
+
+@mcp.tool()
 def search_flights(
     origin_iata: Annotated[str, Field(description="Departure airport IATA code, e.g. 'BOM'")],
     dest_iata: Annotated[str, Field(description="Arrival airport IATA code, e.g. 'SIN'")],
