@@ -8,7 +8,7 @@ from typing import Annotated
 from mcp.server.mcpserver import MCPServer
 from pydantic import Field
 
-from gp_trip import circuits, fx, race_weekend, travel
+from gp_trip import circuits, fx, race_weekend, travel, trip_window
 from gp_trip.budget import plan_budget as run_budget_engine
 from gp_trip.budget_models import BudgetInput, BudgetPlan, HotelTier, Money
 
@@ -56,6 +56,24 @@ def get_race_weekend(
     Always pass times_note on to the user: the times are provisional and must be confirmed
     on the official site before booking. No API key needed."""
     return race_weekend.get_race_weekend(grand_prix, year)
+
+
+@mcp.tool()
+def suggest_trip_window(
+    first_day_local: Annotated[date, Field(description="first_day_local from get_race_weekend")],
+    last_day_local: Annotated[date, Field(description="last_day_local from get_race_weekend")],
+    days: Annotated[
+        int,
+        Field(ge=1, le=trip_window.MAX_TRIP_DAYS, description="Trip length in calendar days, counting the days you fly out and home"),
+    ],
+) -> trip_window.TripWindow:
+    """Dates to fly out and home for a trip centred on the race weekend. Pass outbound_date
+    and return_date to search_flights. outbound_date is also the hotel check-in (the next day
+    if the flight lands then) and return_date the check-out; pass nights to plan_budget. Spare days are split around
+    the weekend, the odd one after the race. The trip must be at least as long as the weekend.
+    Always pass note on to the user: it warns about tight dates and overnight flights.
+    Works without any API key."""
+    return trip_window.suggest_trip_window(first_day_local, last_day_local, days)
 
 
 @mcp.tool()

@@ -71,7 +71,7 @@ Port and harden. Every tool returns **structured JSON** (Pydantic models), not p
 | `search_hotels(query, check_in, check_out, currency, sort_by)` | → list with nightly/total rate, link, lat/lon | Port. **Add a distance-to-circuit field** using circuit lat/lon (enables a real "commute" ranking). |
 | `get_fx_rate(from, to)` | → rate + timestamp | Port. |
 | `plan_budget(total, currency, days, flight_cost, ticket_cost, tiers[])` | → chosen tier, per-tier trial table, daily allowance, classification, contingency | **New, pure Python, 100% unit-tested.** Encodes the 70% rule and tier trial from tasks.yaml. |
-| `suggest_trip_window(race_dates, days)` | → arrival/departure dates centred on the race weekend | Pure function, tested. |
+| `suggest_trip_window(first_day, last_day, days)` | → fly-out/return dates centred on the race weekend, nights, and a note warning about tight dates and overnight flights | Pure function, tested. |
 | `get_race_weekend_weather(grand_prix, years_back?)` | → air/track temperature range, humidity, rain during last year's race weekend(s) at that circuit | OpenF1 `/weather?meeting_key=…` (free, no key), matched via `circuit_key`. Past weekends only, so it's "what it was like last time", not a forecast. Summarize in Python (min/max/avg, share of samples with rain); never return the raw minute-by-minute rows. Build after `circuits.json`. |
 
 Secrets: SerpApi key is declared in `plugin.json` as `userConfig.serpapi_api_key` with `"sensitive": true`, passed to the server via `.mcp.json` `env: { "SERPAPI_API_KEY": "${user_config.serpapi_api_key}" }`. Tools that need it must fail with a clear message ("set your SerpApi key in /config") instead of crashing. Calendar/circuit/fx/budget tools work **without** any key.

@@ -9,7 +9,7 @@ from gp_trip.server import mcp
 
 def test_expected_tools_registered():
     tools = anyio.run(mcp.list_tools)
-    assert {t.name for t in tools} == {"get_fx_rate", "get_circuit_info", "get_race_weekend", "search_flights", "search_hotels", "plan_budget"}
+    assert {t.name for t in tools} == {"get_fx_rate", "get_circuit_info", "get_race_weekend", "suggest_trip_window", "search_flights", "search_hotels", "plan_budget"}
 
 
 def test_missing_key_message_reaches_model(monkeypatch):
@@ -153,4 +153,28 @@ def test_get_circuit_info_unknown_name_message_reaches_model():
 def test_get_circuit_info_ambiguous_country_message_reaches_model():
     with pytest.raises(ToolError, match="more than one race") as exc:
         anyio.run(mcp.call_tool, "get_circuit_info", {"grand_prix": "USA"})
+    assert not isinstance(exc.value, UnexpectedToolError)
+
+
+# ---------- suggest_trip_window over MCP ----------
+
+def test_suggest_trip_window_over_mcp():
+    args = {"first_day_local": "2027-10-08", "last_day_local": "2027-10-10", "days": 6}
+    window = anyio.run(mcp.call_tool, "suggest_trip_window", args).structured_content
+    assert window["outbound_date"] == "2027-10-07"
+    assert window["return_date"] == "2027-10-12"
+    assert window["nights"] == 5
+
+
+def test_suggest_trip_window_too_short_message_reaches_model():
+    args = {"first_day_local": "2027-10-08", "last_day_local": "2027-10-10", "days": 2}
+    with pytest.raises(ToolError, match="at least 3 days") as exc:
+        anyio.run(mcp.call_tool, "suggest_trip_window", args)
+    assert not isinstance(exc.value, UnexpectedToolError)
+
+
+def test_suggest_trip_window_rejects_huge_trip_length():
+    args = {"first_day_local": "2027-10-08", "last_day_local": "2027-10-10", "days": 10_000_000}
+    with pytest.raises(ToolError) as exc:
+        anyio.run(mcp.call_tool, "suggest_trip_window", args)
     assert not isinstance(exc.value, UnexpectedToolError)
