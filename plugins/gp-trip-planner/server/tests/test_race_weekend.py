@@ -4,11 +4,11 @@ import httpx
 import pytest
 import respx
 
-from gp_trip import race_weekend
+from gp_trip import openf1, race_weekend
 from gp_trip.errors import ToolInputError, UpstreamError
 
-MEETINGS_URL = f"{race_weekend.OPENF1_URL}/meetings"
-SESSIONS_URL = f"{race_weekend.OPENF1_URL}/sessions"
+MEETINGS_URL = f"{openf1.OPENF1_URL}/meetings"
+SESSIONS_URL = f"{openf1.OPENF1_URL}/sessions"
 
 # Real OpenF1 data for Singapore (circuit 61), trimmed to the fields we read.
 MEETING_2027 = {

@@ -8,7 +8,7 @@ from typing import Annotated
 from mcp.server.mcpserver import MCPServer
 from pydantic import Field
 
-from gp_trip import circuits, fx, race_weekend, travel, trip_window
+from gp_trip import circuits, fx, race_weekend, travel, trip_window, weather
 from gp_trip.budget import plan_budget as run_budget_engine
 from gp_trip.budget_models import BudgetInput, BudgetPlan, HotelTier, Money
 
@@ -74,6 +74,18 @@ def suggest_trip_window(
     Always pass note on to the user: it warns about tight dates and overnight flights.
     Works without any API key."""
     return trip_window.suggest_trip_window(first_day_local, last_day_local, days)
+
+
+@mcp.tool()
+def get_race_weekend_weather(
+    grand_prix: Annotated[str, Field(description="Grand Prix, circuit, city or country, e.g. 'Singapore GP'")],
+) -> weather.WeekendWeather:
+    """What the weather was like at this circuit's most recent race weekend (OpenF1): air and
+    track temperature, humidity, wind and the share of readings with rain, for the whole
+    weekend and for the race alone. This is last year's observed weather, not a forecast.
+    Always pass note on to the user. If observed_year is null there is no record: follow the
+    note and search the web instead, saying it is a general estimate. No API key needed."""
+    return weather.get_race_weekend_weather(grand_prix)
 
 
 @mcp.tool()

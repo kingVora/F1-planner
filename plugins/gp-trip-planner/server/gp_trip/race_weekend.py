@@ -12,17 +12,13 @@ reminder to confirm the times.
 """
 
 from datetime import date, datetime, timedelta, timezone
-from typing import Any
 from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, Field
 
-from gp_trip import cache, circuits
-from gp_trip.errors import ToolInputError, UpstreamError
-from gp_trip.http import get_json
-
-OPENF1_URL = "https://api.openf1.org/v1"
-SCHEDULE_TTL_SECONDS = 6 * 60 * 60  # schedules change rarely, but they do change
+from gp_trip import circuits
+from gp_trip.errors import ToolInputError
+from gp_trip.openf1 import fetch_list, fetch_meeting, parse_time
 
 
 # ---------- output models ----------
@@ -48,57 +44,15 @@ class RaceWeekend(BaseModel):
     source: str = "OpenF1 (api.openf1.org)"
 
 
-# ---------- OpenF1 requests ----------
-
-def _fetch_list(endpoint: str, params: dict[str, Any]) -> list[dict]:
-    """GET one OpenF1 endpoint (cached). OpenF1 returns a JSON list of objects.
-
-    A search with no results is not an empty list: OpenF1 answers HTTP 404
-    {"detail": "No results found."}. We turn that back into [] so callers can
-    treat "nothing found" as an ordinary answer (and cache it).
-    """
-    namespace = f"openf1_{endpoint}"
-    rows = cache.get(namespace, params)
-    if rows is None:
-        try:
-            rows = get_json(f"{OPENF1_URL}/{endpoint}", params)
-        except UpstreamError as error:
-            if error.status_code != 404:
-                raise
-            rows = []
-        if not isinstance(rows, list):
-            raise UpstreamError(f"OpenF1 /{endpoint} returned an unexpected response shape")
-        cache.put(namespace, params, rows, SCHEDULE_TTL_SECONDS)
-    return rows
-
-
-def _fetch_meeting(circuit_key: int, year: int) -> dict | None:
-    """The circuit's race meeting in that year, or None if it isn't on that calendar.
-
-    OpenF1 also lists pre-season testing as a "meeting" at the same circuit
-    (Bahrain hosts both), so testing is filtered out here.
-    """
-    meetings = _fetch_list("meetings", {"year": year, "circuit_key": circuit_key})
-    for meeting in meetings:
-        if "testing" not in meeting["meeting_name"].lower():
-            return meeting
-    return None
-
-
-def _parse_time(text: str) -> datetime:
-    """OpenF1 times look like '2027-10-08T03:00:00+00:00'."""
-    return datetime.fromisoformat(text)
-
-
 def _meeting_end(meeting: dict) -> datetime:
-    return _parse_time(meeting["date_end"])
+    return parse_time(meeting["date_end"])
 
 
 def _pick_next_meeting(circuit: circuits.Circuit, now: datetime) -> dict:
     """The circuit's next race that hasn't finished yet: this year's, else next year's.
     A cancelled race is skipped, so we move on to the following year."""
     for year in (now.year, now.year + 1):
-        meeting = _fetch_meeting(circuit.circuit_key, year)
+        meeting = fetch_meeting(circuit.circuit_key, year)
         if meeting is None or meeting.get("is_cancelled"):
             continue
         if _meeting_end(meeting) >= now:
@@ -136,7 +90,7 @@ def _times_note(meeting: dict, zone: ZoneInfo, has_sessions: bool) -> str:
         note += " OpenF1 lists no sessions for this race yet, so only the weekend dates are known."
         return note
 
-    weekend_start = _parse_time(meeting["date_start"])
+    weekend_start = parse_time(meeting["date_start"])
     real_offset = weekend_start.astimezone(zone).utcoffset()
     openf1_offset = _parse_gmt_offset(meeting["gmt_offset"])
     if real_offset != openf1_offset:
@@ -146,8 +100,8 @@ def _times_note(meeting: dict, zone: ZoneInfo, has_sessions: bool) -> str:
 
 
 def _build_session(row: dict, zone: ZoneInfo) -> Session:
-    start = _parse_time(row["date_start"])
-    end = _parse_time(row["date_end"])
+    start = parse_time(row["date_start"])
+    end = parse_time(row["date_end"])
     return Session(
         name=row["session_name"],
         start_local=start.astimezone(zone),
@@ -173,19 +127,19 @@ def get_race_weekend(grand_prix: str, year: int | None = None, now: datetime | N
     if year is None:
         meeting = _pick_next_meeting(circuit, now)
     else:
-        meeting = _fetch_meeting(circuit.circuit_key, year)
+        meeting = fetch_meeting(circuit.circuit_key, year)
         if meeting is None:
             raise ToolInputError(f"OpenF1 has no {circuit.grand_prix_name} in {year}.")
 
     if meeting.get("is_cancelled"):
         raise ToolInputError(f"OpenF1 marks the {meeting['year']} {circuit.grand_prix_name} as cancelled.")
 
-    session_rows = _fetch_list("sessions", {"meeting_key": meeting["meeting_key"]})
+    session_rows = fetch_list("sessions", {"meeting_key": meeting["meeting_key"]})
     sessions = [_build_session(row, zone) for row in session_rows]
     sessions.sort(key=lambda session: session.start_utc)
 
-    first_day = _parse_time(meeting["date_start"]).astimezone(zone).date()
-    last_day = _parse_time(meeting["date_end"]).astimezone(zone).date()
+    first_day = parse_time(meeting["date_start"]).astimezone(zone).date()
+    last_day = parse_time(meeting["date_end"]).astimezone(zone).date()
 
     return RaceWeekend(
         grand_prix_name=circuit.grand_prix_name,
